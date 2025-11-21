@@ -1,0 +1,399 @@
+
+:root{
+  --site-bg: #f3f7fb;
+  --primary: #0b5dff;
+  --accent: #8c3cff;
+  --hero-from: #4b0082;
+  --hero-to: #3ca1ff;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --text: #0f1724;
+  --whatsapp: #25D366;
+  --container-width: 1100px;
+  --radius: 12px;
+  --transition-fast: 180ms;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Tahoma", "Arial", sans-serif;
+  background:var(--site-bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  direction: rtl;
+  -webkit-text-size-adjust:100%;
+}
+
+.container{
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+a{color:inherit;text-decoration:none}
+
+.navbar-wrap{
+  background: var(--card-bg);
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+}
+.navbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  max-width:var(--container-width);
+  margin:0 auto;
+  padding:10px 20px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand img{
+  width:40px;
+  height:40px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+}
+.brand h1{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+  line-height:1;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.nav-links li{margin:0}
+.nav-links a{
+  font-weight:600;
+  color:var(--text);
+  padding:6px 8px;
+  border-radius:8px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.nav-links a:hover{ background: rgba(11,93,255,0.06); color:var(--primary); }
+.btn-primary{
+  background:var(--primary);
+  color:#fff !important;
+  padding:8px 14px;
+  border-radius:10px;
+  font-weight:800;
+  display:inline-block;
+}
+
+.top-info{
+  max-width:var(--container-width);
+  margin:18px auto;
+  padding:0 20px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.info-card{
+  background:var(--card-bg);
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(2,6,23,0.04);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.info-img{
+  width:80px;
+  height:57px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.hero-section{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  padding:60px 4%;
+  min-height:72vh;
+  color:#fff;
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
+  position:relative;
+  overflow: visible; 
+}
+
+.hero-content{
+  flex:0 0 48%;
+  max-width:540px;
+}
+.hero-content h1{
+  margin:0 0 8px 0;
+  font-size:48px;
+  line-height:1.02;
+  font-weight:900;
+  letter-spacing:0.4px;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+.hero-content p{
+  margin:0 0 18px 0;
+  font-size:20px;
+  color: rgba(255,255,255,0.95);
+  font-weight:600;
+  opacity:0.95;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-whatsapp{
+  background:var(--whatsapp);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:40px;
+  font-weight:800;
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  text-decoration:none;
+  box-shadow:0 8px 30px rgba(37,211,102,0.14);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.btn-whatsapp:hover{ transform:translateY(-3px); box-shadow:0 12px 36px rgba(37,211,102,0.20); }
+.btn-ghost{
+  background: transparent;
+  color: rgba(255,255,255,0.95);
+  border-radius:10px;
+  padding:10px 16px;
+  font-weight:700;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+
+.hero-image{
+  flex:0 0 44%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-image img{
+  width:420px;
+  max-width:100%;
+  border-radius: var(--radius);
+  object-fit:cover;
+  filter: drop-shadow(0 18px 40px rgba(255, 255, 255, 0.28));
+  animation: float 5s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes float{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-14px); }
+  100%{ transform: translateY(0px); }
+}
+.hero-image .frame{
+  background:rgba(139, 13, 13, 0.06);
+  border-radius: calc(var(--radius) + 6px);
+  padding:18px;
+  display:inline-block;
+}
+
+
+.services{
+  max-width:var(--container-width);
+  margin:30px auto;
+  padding:0 20px 60px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap:18px;
+}
+.service-card{
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  background:var(--card-bg);
+  padding:18px;
+  border-radius:12px;
+  box-shadow: 0 8px 28px rgba(15,23,42,0.04);
+}
+.service-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.12);
+}
+.service-card h3{margin:0 0 8px 0}
+.service-card p{margin:0;color:var(--muted)}
+
+.about-section {
+    padding: 80px 0 120px 0; 
+    background: #f8f8f8;
+}
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    direction: rtl;
+}
+.about-text h2 {
+    font-size: 32px;
+    color: #222;
+    margin-bottom: 15px;
+}
+.about-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+}
+.about-video video {
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.site-footer{
+  background:#0b1220;
+  color:rgba(255,255,255,0.95);
+  padding:48px 20px 40px;
+  margin-top:40px;
+  height: auto; 
+}
+.footer-inner{
+  max-width:var(--container-width);
+  margin:0 auto;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.footer-brand h4{margin:0 0 8px 0}
+.footer-copyright{opacity:0.75;font-size:14px}
+
+.whatsapp-floating{
+  position:fixed;
+  bottom:24px;
+  left:24px;
+  z-index:2147483647; 
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:var(--whatsapp);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  text-decoration:none;
+  box-shadow: 0 10px 30px rgba(37,211,102,0.16);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.whatsapp-floating img{ display:block; width:32px; height:auto; }
+.whatsapp-floating:hover{ transform: scale(1.08); box-shadow: 0 18px 46px rgba(37,211,102,0.22); }
+
+
+.rounded{ border-radius:10px }
+.shadow-sm{ box-shadow:0 6px 20px rgba(2,6,23,0.06) }
+
+
+@media (min-width:1200px){
+  .hero-section{ padding:80px 6%; min-height:80vh }
+  .hero-content h1 { font-size:56px }
+  .hero-image img { width:480px }
+}
+@media (max-width: 992px){
+  .hero-content h1 { font-size:44px }
+  .hero-image img { width:380px }
+  .hero-section { padding:56px 5% }
+}
+@media (max-width: 768px){
+  .navbar-inner{ padding:10px 14px }
+  .nav-links{ gap:10px }
+  .hero-section{
+    padding:36px 6%;
+    flex-direction:column-reverse;
+    text-align:center;
+    align-items:center;
+    min-height:unset;
+    overflow: visible;
+  }
+  .hero-content{ width:100%; max-width:720px }
+  .hero-image{ width:100%; margin-bottom:6px }
+  .hero-image img{ width:320px }
+  .hero-content h1{ font-size:34px }
+  .hero-content p{ font-size:17px }
+  .btn-whatsapp{ width:80%; justify-content:center; padding:12px 0 }
+  .top-info{ padding:0 14px; gap:8px; justify-content:center }
+  .info-card{ padding:8px }
+  .about-section { padding: 40px 0 60px 0 } /* يقلل البادينج على الشاشات الصغيرة */
+}
+@media (max-width: 480px){
+  .brand h1{ font-size:16px }
+  .nav-links{ display:none }
+  .hero-content h1{ font-size:28px }
+  .hero-content p{ font-size:15px }
+  .hero-image img{ width:240px }
+  .services{ padding:0 14px 40px; gap:12px }
+  .whatsapp-floating{ width:52px; height:52px; bottom:18px; left:18px; font-size:22px }
+}
+/* ===========================
+   زر الهامبرغر (للجوال)
+=========================== */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #eee;
+}
+
+/* إخفاء المنيو في الجوال افتراضيًا */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 64px;
+        right: 0;
+        width: 100%;
+        padding: 20px 0;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    /* ترتيب قسم من نحن للجوال */
+    .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-text {
+        order: 1;
+    }
+
+    .about-video {
+        order: 2;
+    }
+
+    .about-video video {
+        width: 100%;
+    }
+}
